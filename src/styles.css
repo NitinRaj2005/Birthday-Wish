@@ -1169,3 +1169,88 @@ button:disabled { cursor: not-allowed; }
   .rose-petal { animation: none; display: none; }
   .love-timeline-card { transition: none; }
 }
+
+
+/* ===== Mobile-safe photo collage: keep every photo visible ===== */
+@media (max-width: 650px) {
+  .memories .gallery-grid {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    align-items: start;
+    gap: 17px 12px;
+    margin: 38px auto 0;
+    padding: 0 2px 8px;
+    columns: initial;
+  }
+
+  .memories .photo-card,
+  .memories .photo-card:nth-child(n) {
+    position: relative;
+    inset: auto;
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    flex-direction: column;
+    align-self: start;
+    margin: 0;
+    padding: 5px 5px 8px;
+    break-inside: auto;
+    transform: none;
+    border: 1px solid rgba(126, 91, 91, .16);
+    border-radius: 2px;
+    background: #fffdfa;
+    box-shadow: 0 6px 17px rgba(68, 45, 49, .12);
+  }
+
+  .memories .photo-card:nth-child(odd) { transform: rotate(-1deg); }
+  .memories .photo-card:nth-child(even) { transform: rotate(1deg); }
+
+  .memories .photo-card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+    border: 0;
+    background: #eee4de;
+  }
+
+  .memories .photo-card-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .memories .photo-card-caption {
+    display: flex;
+    min-height: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 7px 2px 0;
+    font-size: clamp(9px, 2.5vw, 10px);
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  .memories .photo-card-caption span { min-width: 0; }
+  .memories .photo-card-caption i { flex: 0 0 auto; }
+  .memories .photo-card-number {
+    top: 10px;
+    left: 10px;
+    font-size: 7px;
+  }
+
+  .memories .photo-card:hover {
+    transform: translateY(-3px) rotate(0deg);
+  }
+}
