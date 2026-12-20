@@ -831,3 +831,121 @@ button:disabled { cursor: not-allowed; }
     font-size: 7px;
   }
 }
+
+/* ===== Heart-shaped scattered photo collage ===== */
+.memories .gallery-grid {
+  position: relative;
+  display: block;
+  width: min(100%, 1080px);
+  height: 900px;
+  margin: 68px auto 0;
+  columns: initial;
+}
+.memories .photo-card {
+  position: absolute;
+  display: flex;
+  width: 25%;
+  flex-direction: column;
+  margin: 0;
+  padding: 7px 7px 10px;
+  border: 1px solid rgba(126,91,91,.16);
+  background: #fffdfa;
+  box-shadow: 0 9px 25px rgba(68,45,49,.15);
+  transform-origin: center;
+}
+.memories .photo-card:nth-child(1) { top: 3%; left: 14%; width: 27%; transform: rotate(-7deg); }
+.memories .photo-card:nth-child(2) { top: 2%; left: 57%; width: 26%; transform: rotate(6deg); }
+.memories .photo-card:nth-child(3) { top: 27%; left: 1%; width: 25%; transform: rotate(-8deg); }
+.memories .photo-card:nth-child(4) { top: 28%; left: 37%; width: 26%; transform: rotate(3deg); }
+.memories .photo-card:nth-child(5) { top: 27%; left: 74%; width: 24%; transform: rotate(8deg); }
+.memories .photo-card:nth-child(6) { top: 55%; left: 17%; width: 26%; transform: rotate(6deg); }
+.memories .photo-card:nth-child(7) { top: 56%; left: 57%; width: 26%; transform: rotate(-6deg); }
+.memories .photo-card:nth-child(8) { top: 77%; left: 37%; width: 27%; transform: rotate(-2deg); }
+.memories .photo-card:hover {
+  z-index: 10;
+  transform: translateY(-7px) rotate(0deg) scale(1.035);
+  box-shadow: 0 20px 40px rgba(68,45,49,.24);
+}
+.memories .photo-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  border: 0;
+  background: #eee4de;
+  box-shadow: none;
+}
+.memories .photo-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  filter: none;
+}
+.memories .photo-card:hover .photo-card-image img {
+  transform: none;
+  filter: none;
+}
+.memories .photo-card-number {
+  top: 13px;
+  left: 13px;
+  color: white;
+  text-shadow: 0 1px 5px rgba(0,0,0,.7);
+}
+.memories .photo-card-caption {
+  padding: 9px 3px 0;
+  font-size: 11px;
+  line-height: 1.35;
+}
+@media (max-width: 900px) {
+  .memories .gallery-grid {
+    height: 760px;
+    margin-top: 48px;
+  }
+  .memories .photo-card { padding: 5px 5px 8px; }
+  .memories .photo-card:nth-child(1) { top: 3%; left: 12%; width: 29%; }
+  .memories .photo-card:nth-child(2) { top: 2%; left: 57%; width: 29%; }
+  .memories .photo-card:nth-child(3) { top: 27%; left: 0%; width: 27%; }
+  .memories .photo-card:nth-child(4) { top: 29%; left: 36%; width: 28%; }
+  .memories .photo-card:nth-child(5) { top: 27%; left: 73%; width: 27%; }
+  .memories .photo-card:nth-child(6) { top: 55%; left: 15%; width: 29%; }
+  .memories .photo-card:nth-child(7) { top: 56%; left: 57%; width: 29%; }
+  .memories .photo-card:nth-child(8) { top: 78%; left: 36%; width: 29%; }
+}
+@media (max-width: 650px) {
+  .memories .gallery-grid {
+    display: block;
+    width: 100%;
+    height: auto;
+    columns: 2;
+    column-gap: 12px;
+    margin-top: 38px;
+  }
+  .memories .photo-card {
+    position: relative;
+    display: inline-flex;
+    width: 100%;
+    margin: 0 0 16px;
+    padding: 5px 5px 8px;
+    break-inside: avoid;
+  }
+  .memories .photo-card:nth-child(n) {
+    top: auto;
+    left: auto;
+    transform: rotate(0deg);
+  }
+  .memories .photo-card:nth-child(odd) { transform: rotate(-1.2deg); }
+  .memories .photo-card:nth-child(even) { transform: rotate(1.1deg); }
+  .memories .photo-card:hover { transform: translateY(-4px) rotate(0deg); }
+  .memories .photo-card-image,
+  .memories .photo-card-image img {
+    width: 100%;
+    height: auto;
+  }
+  .memories .photo-card-caption { padding-top: 7px; font-size: 10px; }
+}
