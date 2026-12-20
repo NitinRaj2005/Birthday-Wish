@@ -726,3 +726,108 @@ button:disabled { cursor: not-allowed; }
   .memories .photo-card-image { border-width: 4px; }
   .memories .photo-card-caption { font-size: 10px; }
 }
+
+/* ===== FINAL Our Moments layout: natural-size scrapbook collage ===== */
+.memories .gallery-grid {
+  display: block;
+  width: min(100%, 1080px);
+  max-width: 1080px;
+  columns: 3;
+  column-gap: 24px;
+  margin: 62px auto 0;
+}
+.memories .photo-card {
+  display: inline-flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  break-inside: avoid;
+  margin: 0 0 25px;
+  padding: 7px 7px 11px;
+  border: 1px solid rgba(126, 91, 91, .13);
+  background: #fffdfa;
+  box-shadow: 0 8px 24px rgba(68, 45, 49, .12);
+  transform: rotate(0deg);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.memories .photo-card:nth-child(3n + 1) { transform: rotate(-1.35deg); }
+.memories .photo-card:nth-child(3n + 2) { transform: rotate(1.1deg); }
+.memories .photo-card:nth-child(4n) { transform: rotate(-.55deg); }
+.memories .photo-card:hover {
+  z-index: 5;
+  transform: translateY(-5px) rotate(0deg);
+  box-shadow: 0 17px 34px rgba(68, 45, 49, .2);
+}
+.memories .photo-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  border: 0;
+  background: #eee4de;
+  box-shadow: none;
+}
+.memories .photo-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  background: transparent;
+  filter: none;
+  transition: transform .45s ease;
+}
+.memories .photo-card:hover .photo-card-image img {
+  transform: scale(1.015);
+  filter: none;
+}
+.memories .photo-card-image::after {
+  inset: 0;
+  border: 1px solid rgba(255,255,255,.22);
+}
+.memories .photo-card-number {
+  top: 15px;
+  left: 15px;
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(0,0,0,.65);
+}
+.memories .photo-card-caption {
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 3px 1px;
+  color: #78656a;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.memories .photo-card-caption i { opacity: .7; }
+@media (max-width: 900px) {
+  .memories .gallery-grid {
+    columns: 2;
+    column-gap: 20px;
+  }
+}
+@media (max-width: 650px) {
+  .memories .gallery-grid {
+    columns: 2;
+    column-gap: 13px;
+    margin-top: 38px;
+  }
+  .memories .photo-card {
+    margin-bottom: 17px;
+    padding: 5px 5px 8px;
+  }
+  .memories .photo-card-caption {
+    padding-top: 7px;
+    font-size: 10px;
+  }
+  .memories .photo-card-number {
+    top: 11px;
+    left: 11px;
+    font-size: 7px;
+  }
+}
