@@ -1025,3 +1025,147 @@ button:disabled { cursor: not-allowed; }
   .suno-embed-wrap iframe { height: 240px; }
   .birthday-music-footnote { font-size: 11px; }
 }
+
+
+/* ===== Romantic story timeline and falling rose petals ===== */
+.rose-petal-layer {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rose-petal {
+  position: absolute;
+  top: -35px;
+  left: var(--petal-left);
+  width: var(--petal-size);
+  height: calc(var(--petal-size) * 1.42);
+  border-radius: 90% 12% 85% 18%;
+  background: linear-gradient(145deg, #f5b4c0 0%, #d87991 58%, #a94e6b 100%);
+  opacity: .72;
+  filter: drop-shadow(0 2px 3px rgba(112, 49, 67, .14));
+  transform: rotate(28deg);
+  animation: rose-petal-fall var(--petal-duration) linear var(--petal-delay) infinite;
+  will-change: transform;
+}
+@keyframes rose-petal-fall {
+  0% { translate: 0 -5vh; rotate: 0deg; }
+  25% { translate: var(--petal-drift) 25vh; rotate: 105deg; }
+  50% { translate: calc(var(--petal-drift) * -.45) 52vh; rotate: 210deg; }
+  75% { translate: var(--petal-drift) 78vh; rotate: 300deg; }
+  100% { translate: 0 112vh; rotate: 390deg; }
+}
+.love-story {
+  position: relative;
+  overflow: hidden;
+  padding: 112px 24px 118px;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(255,255,255,.78), transparent 58%),
+    linear-gradient(145deg, #f8efeb 0%, #f0e2df 100%);
+}
+.love-story-inner {
+  width: min(100%, 920px);
+  margin: 0 auto;
+}
+.love-story .section-heading h2 {
+  color: #5c454e;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(42px, 6vw, 70px);
+  font-weight: 400;
+  letter-spacing: -.05em;
+}
+.love-story .section-heading h2 em { color: #bd7f8d; }
+.love-timeline {
+  position: relative;
+  width: min(100%, 760px);
+  margin: 66px auto 0;
+}
+.love-timeline::before {
+  position: absolute;
+  top: 14px;
+  bottom: 18px;
+  left: 27px;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(185, 121, 139, .58) 8%, rgba(185, 121, 139, .58) 92%, transparent);
+  content: '';
+}
+.love-timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  margin-bottom: 25px;
+}
+.love-timeline-marker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 55px;
+  height: 55px;
+  place-items: center;
+  border: 1px solid rgba(187, 125, 143, .45);
+  border-radius: 50%;
+  background: #fbf4f0;
+  color: #b97689;
+  box-shadow: 0 5px 18px rgba(91, 57, 68, .08);
+  font-family: Georgia, serif;
+  font-size: 23px;
+}
+.love-timeline-card {
+  padding: 23px 27px 25px;
+  border: 1px solid rgba(151, 108, 113, .16);
+  border-radius: 5px 22px 5px 22px;
+  background: rgba(255, 252, 249, .78);
+  box-shadow: 0 9px 28px rgba(78, 49, 58, .07);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.love-timeline-card:hover {
+  transform: translateX(5px);
+  box-shadow: 0 14px 32px rgba(78, 49, 58, .12);
+}
+.love-timeline-number {
+  color: #b27c86;
+  font-size: 8px;
+  letter-spacing: .2em;
+}
+.love-timeline-card h3 {
+  margin: 10px 0 8px;
+  color: #614a51;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: 25px;
+  font-weight: 400;
+}
+.love-timeline-card p {
+  max-width: 570px;
+  margin: 0;
+  color: #8b7479;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.love-story-signoff {
+  margin: 37px auto 0;
+  color: #8b7078;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  text-align: center;
+}
+.love-story-signoff span { color: #c17e8f; }
+@media (max-width: 650px) {
+  .rose-petal { opacity: .58; }
+  .love-story { padding: 78px 22px 82px; }
+  .love-timeline { margin-top: 42px; }
+  .love-timeline::before { left: 20px; }
+  .love-timeline-item { grid-template-columns: 41px minmax(0, 1fr); gap: 13px; margin-bottom: 17px; }
+  .love-timeline-marker { width: 41px; height: 41px; font-size: 18px; }
+  .love-timeline-card { padding: 18px 17px 19px; border-radius: 4px 16px 4px 16px; }
+  .love-timeline-card h3 { font-size: 21px; }
+  .love-timeline-card p { font-size: 11px; line-height: 1.7; }
+  .love-story-signoff { max-width: 290px; font-size: 13px; line-height: 1.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rose-petal { animation: none; display: none; }
+  .love-timeline-card { transition: none; }
+}
