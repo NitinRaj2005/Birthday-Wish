@@ -162,65 +162,6 @@ function PhotoLightbox({ memories: photos, selectedIndex, onClose, onSelect }) {
   );
 }
 
-function MusicPlayer({ entered, onNotify }) {
-  const audioRef = useRef(null);
-  const checkedRef = useRef(false);
-  const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
-  const musicPath = import.meta.env.VITE_BIRTHDAY_MUSIC || '/music/birthday-song.mp3';
-
-  useEffect(() => {
-    if (audioRef.current) audioRef.current.volume = 0.28;
-  }, []);
-
-  useEffect(() => {
-    if (audioRef.current) audioRef.current.muted = muted;
-  }, [muted]);
-
-  const togglePlayback = async () => {
-    if (playing) {
-      audioRef.current?.pause();
-      setPlaying(false);
-      return;
-    }
-
-    if (!checkedRef.current) {
-      try {
-        const response = await fetch(musicPath, { method: 'HEAD' });
-        const contentType = response.headers.get('content-type')?.toLowerCase() || '';
-        if (!response.ok || (!contentType.startsWith('audio/') && contentType !== 'application/octet-stream')) {
-          onNotify('Add your song at public/music/birthday-song.mp3 to hear it here.');
-          return;
-        }
-        if (audioRef.current) audioRef.current.src = musicPath;
-        checkedRef.current = true;
-      } catch {
-        onNotify('Your song will be ready when a local music file is added.');
-        return;
-      }
-    }
-
-    try {
-      await audioRef.current?.play();
-      setPlaying(true);
-    } catch {
-      onNotify('The music could not be played. Check your local audio file.');
-    }
-  };
-
-  return (
-    <div className={`music-player${entered ? ' music-player--visible' : ''}`} aria-label="Music controls">
-      <audio ref={audioRef} loop preload="none" onEnded={() => setPlaying(false)} />
-      <button className={`music-main${playing ? ' is-playing' : ''}`} onClick={togglePlayback} aria-label={playing ? 'Pause birthday music' : 'Play birthday music'} title={playing ? 'Pause music' : 'Play music'}>
-        {playing ? <span className="equalizer" aria-hidden="true"><i /><i /><i /><i /></span> : <span aria-hidden="true">♫</span>}
-      </button>
-      <div className="music-label"><span>{playing ? 'NOW PLAYING' : 'A LITTLE MUSIC'}</span><small>{playing ? 'for your day' : 'tap to play'}</small></div>
-      <button className="music-mute" onClick={() => setMuted((value) => !value)} aria-label={muted ? 'Unmute music' : 'Mute music'} title={muted ? 'Unmute' : 'Mute'}>
-        {muted ? '◌' : '♪'}
-      </button>
-    </div>
-  );
-}
 
 function App() {
   const [entered, setEntered] = useState(false);
@@ -358,6 +299,25 @@ function App() {
         <p className="gallery-footnote"><span>♥</span> our little collection of always <span>♥</span></p>
       </section>
 
+      <section className="birthday-music section-shell" id="our-song">
+        <div className="birthday-music-inner">
+          <p className="eyebrow">A LITTLE SURPRISE, JUST FOR YOU</p>
+          <h2>Our song, <em>our little world.</em> <span>♡</span></h2>
+          <p className="birthday-music-note">A song made with love, especially for you, Akanksha.</p>
+          <div className="suno-embed-wrap">
+            <iframe
+              src="https://suno.com/embed/ba4269fb-7ec0-4973-b9d4-8ffaecc7abdf"
+              title="A special birthday song for Akanksha"
+              allow="autoplay; encrypted-media; fullscreen"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+          <p className="birthday-music-footnote">Press play and enjoy this little song made for you. ♥</p>
+        </div>
+      </section>
+
       <section className="letter-section" id="letter">
         <div className="letter-backdrop" aria-hidden="true" />
         <div className="letter-section-inner">
@@ -462,7 +422,6 @@ function App() {
           onSelect={setSelectedPhoto}
         />
       )}
-      <MusicPlayer entered={entered} onNotify={notify} />
       {toast && <div className="toast-message" role="status">{toast}</div>}
     </main>
   );
