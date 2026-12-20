@@ -949,3 +949,79 @@ button:disabled { cursor: not-allowed; }
   }
   .memories .photo-card-caption { padding-top: 7px; font-size: 10px; }
 }
+
+
+/* ===== Personal birthday song: Suno embed ===== */
+.birthday-music {
+  position: relative;
+  overflow: hidden;
+  padding-top: 100px;
+  padding-bottom: 105px;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.82), transparent 58%),
+    linear-gradient(145deg, #f7eee9 0%, #efe1dc 100%);
+  text-align: center;
+}
+.birthday-music-inner {
+  width: min(100%, 850px);
+  margin: 0 auto;
+}
+.birthday-music .eyebrow {
+  color: #a47b80;
+  font-size: 9px;
+  letter-spacing: .22em;
+}
+.birthday-music h2 {
+  margin: 22px 0 0;
+  color: #59454c;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(38px, 5.5vw, 66px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.birthday-music h2 em {
+  color: #bd7f8d;
+  font-weight: 400;
+}
+.birthday-music h2 span {
+  color: #c17e8f;
+  font-size: .65em;
+}
+.birthday-music-note {
+  margin: 17px auto 30px;
+  color: #907b7b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.suno-embed-wrap {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(126,91,91,.16);
+  border-radius: 18px;
+  background: #fffdfa;
+  box-shadow: 0 16px 42px rgba(68,45,49,.13);
+}
+.suno-embed-wrap iframe {
+  display: block;
+  width: 100%;
+  height: 240px;
+  border: 0;
+  background: transparent;
+}
+.birthday-music-footnote {
+  margin-top: 22px;
+  color: #9a7d83;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  font-style: italic;
+}
+@media (max-width: 650px) {
+  .birthday-music { padding: 76px 22px 80px; }
+  .birthday-music h2 { font-size: clamp(36px, 10vw, 49px); }
+  .birthday-music-note { max-width: 300px; font-size: 12px; }
+  .suno-embed-wrap { border-radius: 13px; }
+  .suno-embed-wrap iframe { height: 240px; }
+  .birthday-music-footnote { font-size: 11px; }
+}
