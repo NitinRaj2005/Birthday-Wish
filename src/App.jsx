@@ -54,13 +54,7 @@ Happy Birthday once again, Akanksha! ❤️
 
 With all my love.`;
 
-const finalMessage = `To the most special girl, AKANKSHA ❤️
-
-You deserve all the happiness in this universe.
-
-Keep smiling, keep shining, and always remember how precious you are.
-
-HAPPY BIRTHDAY, MY LOVE! ❤️`;
+const finalMessage = `Your birthday surprise is coming at your doorstep... ❤️`;
 
 function Sparkles({ count = 22, className = '' }) {
   const sparkles = useMemo(
