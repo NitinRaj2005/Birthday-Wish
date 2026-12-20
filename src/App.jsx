@@ -183,39 +183,6 @@ function FallingRosePetals() {
   );
 }
 
-function LoveStoryTimeline() {
-  const moments = [
-    { number: '01', title: 'The beginning', text: 'Every beautiful story has a beginning. Ours will always have a special place in my heart.', symbol: '♡' },
-    { number: '02', title: 'The little things', text: 'The conversations, the laughter, the silly moments — these are the things that mean the most.', symbol: '✧' },
-    { number: '03', title: 'Memories to keep', text: 'Every picture holds a feeling, and every moment with you becomes a memory I want to keep.', symbol: '✿' },
-    { number: '04', title: 'Still writing our story', text: 'This is not the end of our story. There are so many smiles, dreams and memories still waiting for us.', symbol: '∞' },
-  ];
-
-  return (
-    <section className="love-story section-shell" id="love-story">
-      <div className="love-story-inner">
-        <SectionHeading
-          eyebrow="03 / CHAPTERS OF US"
-          title={<>Our love, <em>our story.</em> <span className="heading-heart">♡</span></>}
-          subtitle="A few little chapters of a story I never want to stop writing."
-        />
-        <div className="love-timeline">
-          {moments.map((moment) => (
-            <article className="love-timeline-item" key={moment.number}>
-              <div className="love-timeline-marker"><span>{moment.symbol}</span></div>
-              <div className="love-timeline-card">
-                <span className="love-timeline-number">CHAPTER {moment.number}</span>
-                <h3>{moment.title}</h3>
-                <p>{moment.text}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="love-story-signoff">And my favourite chapter is the one we're living right now. <span>♥</span></p>
-      </div>
-    </section>
-  );
-}
 
 function App() {
   const [entered, setEntered] = useState(false);
@@ -279,7 +246,6 @@ function App() {
         </a>
         <nav className="site-nav" aria-label="Main navigation">
           <a href="#memories">Our moments</a>
-          <a href="#love-story">Our story</a>
           <a href="#letter">A little letter</a>
           <a href="#surprise">The surprise</a>
         </nav>
@@ -373,8 +339,6 @@ function App() {
           <p className="birthday-music-footnote">Press play and enjoy this little song made for you. ♥</p>
         </div>
       </section>
-
-      <LoveStoryTimeline />
 
       <section className="letter-section" id="letter">
         <div className="letter-backdrop" aria-hidden="true" />
